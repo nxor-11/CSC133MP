@@ -6,6 +6,7 @@ import pkgSlUtils.SlGoLArray;
 // <generated code>
 public class DriverMP06 {
 
+    private static final String INPUT_FILE = "gol_input_1.txt";
     public static void main(final String[] args) {
         GoLArrayDemo();
 
@@ -19,7 +20,7 @@ public class DriverMP06 {
         final SlGoLArray myGoLArray =
                 new SlGoLArray();
 
-        myGoLArray.loadFile("gol_input_1.txt");
+        myGoLArray.loadFile(INPUT_FILE);
 
         myGoLArray.printArray(
                 "GoLArray initial state:"
