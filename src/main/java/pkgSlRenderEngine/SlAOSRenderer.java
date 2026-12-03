@@ -24,6 +24,7 @@ import static pkgDriver.SPOT.*;
 public class SlAOSRenderer {
 
     private static final int INDICES_PER_TILE = 6;
+    private static final String INPUT_FILE = "gol_input_1.txt";
     private static final int FLOATS_PER_VERTEX = 7;
 
     private static final float TICK_INTERVAL_SECONDS = 0.25f;
@@ -203,7 +204,7 @@ public class SlAOSRenderer {
     }
 
     private void renderScene() {
-        myGoLArray.loadFile("gol_input_1.txt");
+        myGoLArray.loadFile(INPUT_FILE);
 
         final int[] dimensions = myGoLArray.getNumRowsCols();
         final int numRows = dimensions[0];
