@@ -27,6 +27,10 @@ public class SlVertexDataManager {
         return iArray.length;
     }
 
+    public int getIArrayLength() {
+        return iArray.length;
+    } // public int getIArrayLength()
+
     public float[] getRandomColor() {
         return new float[]{
                 myRandom.nextFloat(),

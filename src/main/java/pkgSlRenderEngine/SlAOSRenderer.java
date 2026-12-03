@@ -1,5 +1,6 @@
 package pkgSlRenderEngine;
 
+import java.util.Arrays;
 import pkgSlUtils.SlGoLArray;
 import org.joml.Matrix4f;
 import org.lwjgl.BufferUtils;
@@ -20,6 +21,10 @@ import static org.lwjgl.system.MemoryUtil.NULL;
 import static pkgDriver.SPOT.*;
 
 public class SlAOSRenderer {
+
+    private static final int INDICES_PER_TILE = 6;
+
+    private IntBuffer indexBuffer;
 
     private GLFWErrorCallback errorCallback;
     private GLFWKeyCallback keyCallback;
@@ -201,7 +206,7 @@ public class SlAOSRenderer {
         final int numCols = dimensions[1];
 
         myVertexDataManager =
-                new SlVertexDataManager(numCols, numCols, 7);
+                new SlVertexDataManager(numRows, numCols, 7);
 
         myVertexDataManager.generateTileArrayVertices(
                 numRows,
@@ -215,6 +220,10 @@ public class SlAOSRenderer {
                 numRows,
                 numCols);
 
+        final int[] allTileIndices =
+                myVertexDataManager.getIArray();
+
+        updateIndexArray(allTileIndices, numRows, numCols);
         vbo = glGenBuffers();
         ibo = glGenBuffers();
         vao = glGenVertexArrays();
@@ -225,19 +234,21 @@ public class SlAOSRenderer {
         glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, ibo);
 
         float[] vertices = myVertexDataManager.getVArray();
-        int[] indices = myVertexDataManager.getIArray();
-
         FloatBuffer vertexBuffer =
                 BufferUtils.createFloatBuffer(vertices.length);
         vertexBuffer.put(vertices).flip();
 
-        IntBuffer indexBuffer =
-                BufferUtils.createIntBuffer(indices.length);
-        indexBuffer.put(indices).flip();
+        indexBuffer =
+                BufferUtils.createIntBuffer(allTileIndices.length);
+
+        indexBuffer.put(myVertexDataManager.getIArray()).flip();
 
         glBufferData(GL_ARRAY_BUFFER, vertexBuffer, GL_STATIC_DRAW);
-        glBufferData(GL_ELEMENT_ARRAY_BUFFER, indexBuffer, GL_STATIC_DRAW);
-
+        glBufferData(
+                GL_ELEMENT_ARRAY_BUFFER,
+                indexBuffer,
+                GL_DYNAMIC_DRAW
+        );
         int vertexStride = 7 * Float.BYTES;
 
         glVertexAttribPointer(
@@ -268,9 +279,20 @@ public class SlAOSRenderer {
 
             updateMatrices();
 
+            updateIndexArray(allTileIndices, numRows, numCols);
+
+            indexBuffer.clear();
+            indexBuffer.put(myVertexDataManager.getIArray()).flip();
+
+            glBufferData(
+                    GL_ELEMENT_ARRAY_BUFFER,
+                    indexBuffer,
+                    GL_DYNAMIC_DRAW
+            );
+
             glDrawElements(
                     GL_TRIANGLES,
-                    myVertexDataManager.getArrayLength(),
+                    myVertexDataManager.getIArrayLength(),
                     GL_UNSIGNED_INT,
                     0L);
 
@@ -281,6 +303,41 @@ public class SlAOSRenderer {
         glDeleteBuffers(ibo);
         glDeleteVertexArrays(vao);
     }
+
+    private void updateIndexArray(
+            final int[] allTileIndices,
+            final int numRows,
+            final int numCols
+    ) {
+        final int[] aliveIndices =
+                new int[allTileIndices.length];
+
+        int nextIndex = 0;
+
+        for (int row = 0; row < numRows; row++) {
+            for (int col = 0; col < numCols; col++) {
+                if (myGoLArray.isCellAlive(row, col)) {
+                    final int tileNumber = row * numCols + col;
+                    final int startIndex =
+                            tileNumber * INDICES_PER_TILE;
+
+                    for (int index = 0;
+                         index < INDICES_PER_TILE;
+                         index++) {
+
+                        aliveIndices[nextIndex] =
+                                allTileIndices[startIndex + index];
+
+                        nextIndex++;
+                    }
+                }
+            }
+        }
+
+        myVertexDataManager.setIArray(
+                Arrays.copyOf(aliveIndices, nextIndex)
+        );
+    } // private void updateIndexArray(...)
 
     private void updateMatrices() {
         Matrix4f projection = new Matrix4f();
