@@ -131,8 +131,8 @@ public class SlAOSRenderer {
         glfwSetWindowPos(glfwWindow, WIN_ORG_X, WIN_ORG_Y);
         glfwMakeContextCurrent(glfwWindow);
 
-        IntBuffer widthBuffer = BufferUtils.createIntBuffer(1);
-        IntBuffer heightBuffer = BufferUtils.createIntBuffer(1);
+        final IntBuffer widthBuffer = BufferUtils.createIntBuffer(1);
+        final IntBuffer heightBuffer = BufferUtils.createIntBuffer(1);
 
         glfwGetFramebufferSize(
                 glfwWindow,
@@ -157,11 +157,11 @@ public class SlAOSRenderer {
         glViewport(0, 0, framebufferWidth, framebufferHeight);
         glClearColor(0.0f, 0.0f, 1.0f, 1.0f);
 
-        int shaderProgram = glCreateProgram();
+        final int shaderProgram = glCreateProgram();
 
-        int vertexShader = glCreateShader(GL_VERTEX_SHADER);
+        final int vertexShader = glCreateShader(GL_VERTEX_SHADER);
 
-        String vertexShaderSource =
+        final String vertexShaderSource =
                 "#version 410 core\n" +
                         "layout (location = 0) in vec3 aPos;\n" +
                         "layout (location = 1) in vec4 aColor;\n" +
@@ -178,9 +178,9 @@ public class SlAOSRenderer {
         glCompileShader(vertexShader);
         glAttachShader(shaderProgram, vertexShader);
 
-        int fragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
+        final int fragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
 
-        String fragmentShaderSource =
+        final String fragmentShaderSource =
                 "#version 410 core\n" +
                         "in vec4 fColor;\n" +
                         "out vec4 outColor;\n" +
@@ -240,8 +240,8 @@ public class SlAOSRenderer {
         glBindBuffer(GL_ARRAY_BUFFER, vbo);
         glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, ibo);
 
-        float[] vertices = myVertexDataManager.getVArray();
-        FloatBuffer vertexBuffer =
+        final float[] vertices = myVertexDataManager.getVArray();
+        final FloatBuffer vertexBuffer =
                 BufferUtils.createFloatBuffer(vertices.length);
         vertexBuffer.put(vertices).flip();
 
@@ -364,8 +364,8 @@ public class SlAOSRenderer {
     } // private void updateIndexArray(...)
 
     private void updateMatrices() {
-        Matrix4f projection = new Matrix4f();
-        Matrix4f view = new Matrix4f();
+        final Matrix4f projection = new Matrix4f();
+        final Matrix4f view = new Matrix4f();
 
         projection.setOrtho(
                 0.0f,
@@ -377,7 +377,7 @@ public class SlAOSRenderer {
 
         view.identity();
 
-        FloatBuffer matrixBuffer =
+        final FloatBuffer matrixBuffer =
                 BufferUtils.createFloatBuffer(16);
 
         glUniformMatrix4fv(
