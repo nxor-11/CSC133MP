@@ -24,6 +24,7 @@ import static pkgDriver.SPOT.*;
 public class SlAOSRenderer {
 
     private static final int INDICES_PER_TILE = 6;
+    private static final int FLOATS_PER_VERTEX = 7;
 
     private static final float TICK_INTERVAL_SECONDS = 0.25f;
 
@@ -209,8 +210,11 @@ public class SlAOSRenderer {
         final int numCols = dimensions[1];
 
         myVertexDataManager =
-                new SlVertexDataManager(numRows, numCols, 7);
-
+                new SlVertexDataManager(
+                        numRows,
+                        numCols,
+                        FLOATS_PER_VERTEX
+                );
         myVertexDataManager.generateTileArrayVertices(
                 numRows,
                 numCols,
@@ -254,7 +258,8 @@ public class SlAOSRenderer {
                 indexBuffer,
                 GL_DYNAMIC_DRAW
         );
-        int vertexStride = 7 * Float.BYTES;
+        final int vertexStride =
+                FLOATS_PER_VERTEX * Float.BYTES;
 
         glVertexAttribPointer(
                 0,
