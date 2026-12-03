@@ -22,15 +22,18 @@ public class DriverMP06 {
         myGoLArray.loadFile("gol_input_1.txt");
 
         myGoLArray.printArray(
-                "GoLArray from gol_input_1.txt:"
+                "GoLArray initial state:"
         );
 
-        myGoLArray.onTickUpdate();
+        final int numConsoleTicks = 3;
 
-        myGoLArray.printArray(
-                "GoLArray from gol_input_1.txt AFTER ::onTickUpdate():"
-        );
+        for (int tick = 1; tick <= numConsoleTicks; tick++) {
+            myGoLArray.onTickUpdate();
+
+            myGoLArray.printArray(
+                    "GoLArray after tick " + tick + ":"
+            );
+        }
     } // private static void GoLArrayDemo()
-
 } // public class DriverMP06
 // </generated code>
