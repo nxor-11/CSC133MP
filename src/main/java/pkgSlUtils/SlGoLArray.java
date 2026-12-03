@@ -5,6 +5,10 @@ public class SlGoLArray extends SlPingPongArray {
     private static final int ALIVE_VALUE = 1;
     private static final int DEAD_VALUE = 0;
 
+    private static final int MIN_SURVIVAL_NEIGHBORS = 2;
+    private static final int MAX_SURVIVAL_NEIGHBORS = 3;
+    private static final int REQUIRED_BIRTH_NEIGHBORS = 3;
+
     public SlGoLArray(final int numRows, final int numCols) {
         super(numRows, numCols);
     } // public SlGoLArray(final int numRows, final int numCols)
@@ -38,9 +42,10 @@ public class SlGoLArray extends SlPingPongArray {
 
                 final int nextValue;
 
-                if (neighborSum < 2 || neighborSum > 3) {
+                if (neighborSum < MIN_SURVIVAL_NEIGHBORS
+                        || neighborSum > MAX_SURVIVAL_NEIGHBORS) {
                     nextValue = DEAD_VALUE;
-                } else if (neighborSum == 3) {
+                } else if (neighborSum == REQUIRED_BIRTH_NEIGHBORS) {
                     nextValue = ALIVE_VALUE;
                 } else {
                     nextValue = currentlyAlive
