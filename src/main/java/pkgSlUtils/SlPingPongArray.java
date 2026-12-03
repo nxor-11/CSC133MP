@@ -51,9 +51,13 @@ public class SlPingPongArray extends Sl2DIntArray {
         return getData(row, col);
     }
 
-    protected void setCellValue(int row, int col, int newVal) {
-        setData(row, col, newVal);
-    }
+    protected void setCellValue(
+            final int row,
+            final int col,
+            final int newVal
+    ) {
+        nextCellArray[row][col] = newVal;
+    } // protected void setCellValue(...)
 
     public void loadFile(String dataFilePath) {
         super.loadFile(dataFilePath);
