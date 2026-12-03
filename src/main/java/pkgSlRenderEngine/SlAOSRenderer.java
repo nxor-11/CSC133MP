@@ -1,5 +1,6 @@
 package pkgSlRenderEngine;
 
+import pkgSlUtils.SlGoLArray;
 import org.joml.Matrix4f;
 import org.lwjgl.BufferUtils;
 import org.lwjgl.glfw.GLFWErrorCallback;
@@ -37,6 +38,8 @@ public class SlAOSRenderer {
     private int viewMatLocation;
 
     private SlVertexDataManager myVertexDataManager;
+
+    private final SlGoLArray myGoLArray = new SlGoLArray();
 
     public SlAOSRenderer() {
     }
@@ -191,20 +194,26 @@ public class SlAOSRenderer {
     }
 
     private void renderScene() {
+        myGoLArray.loadFile("gol_input_1.txt");
+
+        final int[] dimensions = myGoLArray.getNumRowsCols();
+        final int numRows = dimensions[0];
+        final int numCols = dimensions[1];
+
         myVertexDataManager =
-                new SlVertexDataManager(NUM_ROWS, NUM_COLS, 7);
+                new SlVertexDataManager(numCols, numCols, 7);
 
         myVertexDataManager.generateTileArrayVertices(
-                NUM_ROWS,
-                NUM_COLS,
+                numRows,
+                numCols,
                 OFFSET,
                 PADDING,
                 SIZE_H,
                 SIZE_V);
 
         myVertexDataManager.generateTileArrayIndices(
-                NUM_ROWS,
-                NUM_COLS);
+                numRows,
+                numCols);
 
         vbo = glGenBuffers();
         ibo = glGenBuffers();
