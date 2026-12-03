@@ -40,6 +40,10 @@ public class SlVertexDataManager {
         return iArray;
     }
 
+    void setIArray(final int[] myIArray) {
+        iArray = myIArray;
+    } // void setIArray(final int[] myIArray)
+
     public void generateTileArrayIndices(
             final int numRows,
             final int numCols) {
