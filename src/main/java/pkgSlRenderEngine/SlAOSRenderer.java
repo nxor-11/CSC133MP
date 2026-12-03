@@ -1,5 +1,6 @@
 package pkgSlRenderEngine;
 
+import pkgSlUtils.SlTimeMP;
 import java.util.Arrays;
 import pkgSlUtils.SlGoLArray;
 import org.joml.Matrix4f;
@@ -23,6 +24,8 @@ import static pkgDriver.SPOT.*;
 public class SlAOSRenderer {
 
     private static final int INDICES_PER_TILE = 6;
+
+    private static final float TICK_INTERVAL_SECONDS = 0.25f;
 
     private IntBuffer indexBuffer;
 
@@ -243,6 +246,8 @@ public class SlAOSRenderer {
 
         indexBuffer.put(myVertexDataManager.getIArray()).flip();
 
+        float lastTickTime = SlTimeMP.getTime();
+
         glBufferData(GL_ARRAY_BUFFER, vertexBuffer, GL_STATIC_DRAW);
         glBufferData(
                 GL_ELEMENT_ARRAY_BUFFER,
@@ -279,7 +284,21 @@ public class SlAOSRenderer {
 
             updateMatrices();
 
-            updateIndexArray(allTileIndices, numRows, numCols);
+            final float currentTime = SlTimeMP.getTime();
+
+            if (currentTime - lastTickTime
+                    >= TICK_INTERVAL_SECONDS) {
+
+                myGoLArray.onTickUpdate();
+
+                updateIndexArray(
+                        allTileIndices,
+                        numRows,
+                        numCols
+                );
+
+                lastTickTime = currentTime;
+            }
 
             indexBuffer.clear();
             indexBuffer.put(myVertexDataManager.getIArray()).flip();
