@@ -1,0 +1,4 @@
+CSC 133 Assignment 6 prompts
+
+Prompt 1:
+Guide me step by step through Assignment 6 using the provided files, UML screenshot, assignment instructions, and video notes. Follow the professor's required method protections, final variables, prompts file, and commit format.
