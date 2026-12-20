@@ -2,6 +2,10 @@ package pkgSlRenderEngine;
 
 import org.lwjgl.opengl.GL;
 
+import static pkgDriver.SPOT.WIN_ORG_X;
+
+import static pkgDriver.SPOT.WIN_ORG_Y;
+
 import java.nio.Buffer;
 
 public abstract class SlRenderer {
@@ -40,6 +44,8 @@ public abstract class SlRenderer {
 
     protected void initOpenGL(final SlWindowManager myWinMgr) {
         myWM = myWinMgr;
+        myWM.setWindowPosition(WIN_ORG_X, WIN_ORG_Y);
+        myWM.enableResizeWindowCallback();
         myWM.updateContextToThis();
         GL.createCapabilities();
     }
