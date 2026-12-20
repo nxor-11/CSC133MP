@@ -11,6 +11,8 @@ import static org.lwjgl.glfw.GLFW.*;
 import static org.lwjgl.system.MemoryUtil.NULL;
 
 public class SlWindowManager {
+    private static final String WINDOW_TITLE = "CSC 133";
+
     private GLFWFramebufferSizeCallback fbCallback;
     private long windowHandle;
     private static int winHeight;
@@ -63,7 +65,7 @@ public class SlWindowManager {
         glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
         glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 1);
 
-        myWindow.windowHandle = glfwCreateWindow(winWidth, winHeight, "CSC 133", NULL, NULL);
+        myWindow.windowHandle = glfwCreateWindow(winWidth, winHeight, WINDOW_TITLE, NULL, NULL);
         if (myWindow.windowHandle == NULL) {
             throw new RuntimeException("CSC133 Error: Failed to create the GLFW window");
         }
