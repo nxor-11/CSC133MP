@@ -96,16 +96,6 @@ public class SlGoLRenderer extends SlRenderer {
         numRows = dimensions[0];
         numCols = dimensions[1];
 
-        System.out.println("Dimensions: " + numRows + " x " + numCols);
-        System.out.println(
-                "Sample cells: "
-                        + myGoLA.getCellValue(0, 0) + ", "
-                        + myGoLA.getCellValue(0, 1) + ", "
-                        + myGoLA.getCellValue(0, 2) + ", "
-                        + myGoLA.getCellValue(0, 3) + ", "
-                        + myGoLA.getCellValue(0, 4)
-        );
-
         myVDMgr = new SlVertexDataManager(
                 numRows,
                 numCols,
