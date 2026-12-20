@@ -109,6 +109,7 @@ public class SlWindowManager {
         fbCallback.free();
         glfwTerminate();
         Objects.requireNonNull(glfwSetErrorCallback(null)).free();
+        myWindow = null;
     }
 
     public void setWindowPosition(int x, int y) {
