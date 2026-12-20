@@ -51,6 +51,8 @@ public class SlGoLRenderer extends SlRenderer {
     private int numRows;
     private int numCols;
 
+    private int[] allTileIndices;
+
     public SlGoLRenderer(final String dataFilename) {
         dataFile = dataFilename;
         myGoLA = new SlGoLArray();
@@ -110,6 +112,7 @@ public class SlGoLRenderer extends SlRenderer {
         );
 
         myVDMgr.generateTileArrayIndices(numRows, numCols);
+        allTileIndices = myVDMgr.getIArray().clone();
         updateIArray();
 
         glBindVertexArray(vao);
@@ -209,9 +212,7 @@ public class SlGoLRenderer extends SlRenderer {
 
     @Override
     protected int updateIArray() {
-        myVDMgr.generateTileArrayIndices(numRows, numCols);
-
-        final int[] allTileIndices = myVDMgr.getIArray();
+        final int[] allTileIndices = this.allTileIndices;
         final int[] aliveIndices = new int[allTileIndices.length];
 
         int nextIndex = 0;
