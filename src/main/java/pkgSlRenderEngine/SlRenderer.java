@@ -2,12 +2,13 @@ package pkgSlRenderEngine;
 
 import org.lwjgl.opengl.GL;
 
-import static pkgDriver.SPOT.WIN_ORG_X;
-
-import static pkgDriver.SPOT.WIN_ORG_Y;
-
 import java.nio.Buffer;
 
+import static org.lwjgl.opengl.GL11.GL_COLOR_BUFFER_BIT;
+import static org.lwjgl.opengl.GL11.GL_DEPTH_BUFFER_BIT;
+import static org.lwjgl.opengl.GL11.glClearColor;
+import static org.lwjgl.opengl.GL11.glViewport;
+import static org.lwjgl.opengl.GL15.glGenBuffers;
 import static org.lwjgl.opengl.GL20.GL_FRAGMENT_SHADER;
 import static org.lwjgl.opengl.GL20.GL_VERTEX_SHADER;
 import static org.lwjgl.opengl.GL20.glAttachShader;
@@ -18,37 +19,39 @@ import static org.lwjgl.opengl.GL20.glGetUniformLocation;
 import static org.lwjgl.opengl.GL20.glLinkProgram;
 import static org.lwjgl.opengl.GL20.glShaderSource;
 import static org.lwjgl.opengl.GL20.glUseProgram;
-import static org.lwjgl.opengl.GL20.glClearColor;
-import static org.lwjgl.opengl.GL30.glViewport;
+import static org.lwjgl.opengl.GL30.glGenVertexArrays;
 
 public abstract class SlRenderer {
-    private Buffer myRUIndexBuffer;
-    private int projMatLocation;
-    private final int ipt;
-    private final int padding;
-    private int viewMatLocation;
-    private final int winHeight;
-    private int ibo;
-    private Buffer myRUVertexBuffer;
-    private final int sizeH;
-    private final int numCols;
-    private final int winWidth;
-    private SlWindowManager myWM;
-    private int vao;
-    private int vbo;
-    private final int fpv;
-    private final int numRows;
-    private final int sizeV;
-    private final int offset;
-    private SlVertexDataManager myVDMgr;
+    protected Buffer myRUIndexBuffer;
+    protected int projMatLocation;
+    protected final int ipt;
+    protected final int padding;
+    protected int viewMatLocation;
+    protected final int winHeight;
+    protected int ibo;
+    protected Buffer myRUVertexBuffer;
+    protected final int sizeH;
+    protected final int numCols;
+    protected final int winWidth;
+    protected SlWindowManager myWM;
+    protected int vao;
+    protected int vbo;
+    protected final int fpv;
+    protected final int numRows;
+    protected final int sizeV;
+    protected final int offset;
+    protected SlVertexDataManager myVDMgr;
 
     protected SlRenderer() {
         ipt = 6;
         padding = 10;
         winHeight = 850;
+        ibo = 0;
         sizeH = 50;
         numCols = 0;
         winWidth = 1000;
+        vao = 0;
+        vbo = 0;
         fpv = 7;
         numRows = 0;
         sizeV = 40;
@@ -57,13 +60,16 @@ public abstract class SlRenderer {
 
     protected void initOpenGL(final SlWindowManager myWinMgr) {
         myWM = myWinMgr;
-        myWM.setWindowPosition(WIN_ORG_X, WIN_ORG_Y);
+        myWM.setWindowPosition(50, 80);
         myWM.enableResizeWindowCallback();
         myWM.updateContextToThis();
         GL.createCapabilities();
     }
 
     protected void initRenderObjects() {
+        vbo = glGenBuffers();
+        ibo = glGenBuffers();
+        vao = glGenVertexArrays();
     }
 
     protected void initRenderScene() {
