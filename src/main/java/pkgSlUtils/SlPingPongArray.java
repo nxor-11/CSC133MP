@@ -3,7 +3,6 @@ package pkgSlUtils;
 import java.util.Random;
 
 public class SlPingPongArray extends Sl2DIntArray {
-
     public static final String DEFAULT_OUTPUT_FILE =
             "SlPingPongArrayOutput.txt";
 
@@ -13,41 +12,57 @@ public class SlPingPongArray extends Sl2DIntArray {
     protected static final int DEFAULT_VALUE = 0;
 
     public SlPingPongArray(
-            int numRows,
-            int numCols,
-            int randMin,
-            int randMax
+            final int numRows,
+            final int numCols,
+            final int randMin,
+            final int randMax
     ) {
         super(numRows, numCols);
         initArrays(numRows, numCols);
 
-        Random random = new Random();
+        final Random random = new Random();
 
         for (int row = 0; row < numRows; row++) {
             for (int col = 0; col < numCols; col++) {
-                int value = randMin
-                        + random.nextInt(randMax - randMin + 1);
+                final int value =
+                        randMin
+                                + random.nextInt(
+                                randMax - randMin + 1
+                        );
 
                 setCellValue(row, col, value);
             }
         }
+
+        swapLiveAndNext();
     }
 
-    public SlPingPongArray(int numRows, int numCols) {
+    public SlPingPongArray(
+            final int numRows,
+            final int numCols
+    ) {
         super(numRows, numCols);
         initArrays(numRows, numCols);
     }
 
-    private void initArrays(int numRows, int numCols) {
+    private void initArrays(
+            final int numRows,
+            final int numCols
+    ) {
         nextCellArray = new int[numRows][numCols];
     }
 
     protected void swapLiveAndNext() {
-        int[][] oldLiveArray = swapDataArray(nextCellArray);
+        final int[][] oldLiveArray =
+                swapDataArray(nextCellArray);
+
         nextCellArray = oldLiveArray;
     }
 
-    public int getCellValue(int row, int col) {
+    public int getCellValue(
+            final int row,
+            final int col
+    ) {
         return getData(row, col);
     }
 
@@ -57,22 +72,31 @@ public class SlPingPongArray extends Sl2DIntArray {
             final int newVal
     ) {
         nextCellArray[row][col] = newVal;
-    } // protected void setCellValue(...)
-
-    public void loadFile(String dataFilePath) {
-        super.loadFile(dataFilePath);
-
-        int[] dimensions = getNumRowsCols();
-        nextCellArray = new int[dimensions[0]][dimensions[1]];
     }
 
-    protected int getN2NeighborsSum(int row, int col) {
-        SlRCPair[] neighbors = getN2NeighborsArray(row, col);
+    public void loadFile(final String dataFilePath) {
+        super.loadFile(dataFilePath);
+
+        final int[] dimensions = getNumRowsCols();
+
+        nextCellArray =
+                new int[dimensions[0]][dimensions[1]];
+    }
+
+    protected int getN2NeighborsSum(
+            final int row,
+            final int col
+    ) {
+        final SlRCPair[] neighbors =
+                getN2NeighborsArray(row, col);
 
         int sum = 0;
 
-        for (SlRCPair neighbor : neighbors) {
-            sum += getCellValue(neighbor.row(), neighbor.col());
+        for (final SlRCPair neighbor : neighbors) {
+            sum += getCellValue(
+                    neighbor.row(),
+                    neighbor.col()
+            );
         }
 
         return sum;
