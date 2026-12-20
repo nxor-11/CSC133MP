@@ -4,6 +4,13 @@ import org.lwjgl.opengl.GL;
 
 import java.nio.Buffer;
 
+import static pkgDriver.SPOT.OFFSET;
+import static pkgDriver.SPOT.PADDING;
+import static pkgDriver.SPOT.SIZE_H;
+import static pkgDriver.SPOT.SIZE_V;
+import static pkgDriver.SPOT.WIN_HEIGHT;
+import static pkgDriver.SPOT.WIN_WIDTH;
+
 import static org.lwjgl.opengl.GL11.GL_COLOR_BUFFER_BIT;
 import static org.lwjgl.opengl.GL11.GL_DEPTH_BUFFER_BIT;
 import static org.lwjgl.opengl.GL11.glClearColor;
@@ -44,18 +51,18 @@ public abstract class SlRenderer {
 
     protected SlRenderer() {
         ipt = 6;
-        padding = 10;
-        winHeight = 850;
+        padding = PADDING;
+        winHeight = WIN_HEIGHT;
         ibo = 0;
-        sizeH = 50;
+        sizeH = SIZE_H;
         numCols = 0;
-        winWidth = 1000;
+        winWidth = WIN_WIDTH;
         vao = 0;
         vbo = 0;
         fpv = 7;
         numRows = 0;
-        sizeV = 40;
-        offset = 20;
+        sizeV = SIZE_V;
+        offset = OFFSET;
     }
 
     protected void initOpenGL(final SlWindowManager myWinMgr) {
