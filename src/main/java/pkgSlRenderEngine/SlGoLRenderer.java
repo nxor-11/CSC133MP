@@ -171,6 +171,8 @@ public class SlGoLRenderer extends SlRenderer {
         int currentIndexCount = myVDMgr.getIArrayLength();
 
         while (!myWM.isGlfwWindowClosed()) {
+            myWM.pollEvents();
+
             final int[] windowSize = myWM.getWindowSize();
 
             glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);

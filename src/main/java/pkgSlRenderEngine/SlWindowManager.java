@@ -99,6 +99,10 @@ public class SlWindowManager {
         glfwSwapBuffers(windowHandle);
     }
 
+    public void pollEvents() {
+        glfwPollEvents();
+    }
+
     public void destroyGlfwWindow() {
         glfwDestroyWindow(windowHandle);
         keyCallback.free();
