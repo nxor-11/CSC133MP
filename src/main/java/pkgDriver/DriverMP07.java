@@ -10,7 +10,7 @@ public class DriverMP07 {
         final int numCols = 150;
 
         final SlGoLRenderer currentScene =
-                new SlGoLRenderer(numRows, numCols, randMin, randMax + 1);
+                new SlGoLRenderer(numRows, numCols, randMin, randMax);
 
         currentScene.render();
     }
