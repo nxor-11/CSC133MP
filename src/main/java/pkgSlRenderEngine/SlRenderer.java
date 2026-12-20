@@ -8,6 +8,19 @@ import static pkgDriver.SPOT.WIN_ORG_Y;
 
 import java.nio.Buffer;
 
+import static org.lwjgl.opengl.GL20.GL_FRAGMENT_SHADER;
+import static org.lwjgl.opengl.GL20.GL_VERTEX_SHADER;
+import static org.lwjgl.opengl.GL20.glAttachShader;
+import static org.lwjgl.opengl.GL20.glCompileShader;
+import static org.lwjgl.opengl.GL20.glCreateProgram;
+import static org.lwjgl.opengl.GL20.glCreateShader;
+import static org.lwjgl.opengl.GL20.glGetUniformLocation;
+import static org.lwjgl.opengl.GL20.glLinkProgram;
+import static org.lwjgl.opengl.GL20.glShaderSource;
+import static org.lwjgl.opengl.GL20.glUseProgram;
+import static org.lwjgl.opengl.GL20.glClearColor;
+import static org.lwjgl.opengl.GL30.glViewport;
+
 public abstract class SlRenderer {
     private Buffer myRUIndexBuffer;
     private int projMatLocation;
@@ -54,6 +67,54 @@ public abstract class SlRenderer {
     }
 
     protected void initRenderScene() {
+        final int[] windowSize = myWM.getWindowSize();
+
+        glViewport(0, 0, windowSize[0], windowSize[1]);
+        glClearColor(0.0f, 0.0f, 1.0f, 1.0f);
+
+        final int shaderProgram = glCreateProgram();
+
+        final int vertexShader = glCreateShader(GL_VERTEX_SHADER);
+
+        final String vertexShaderSource =
+                "#version 410 core\n"
+                        + "layout (location = 0) in vec3 aPos;\n"
+                        + "layout (location = 1) in vec4 aColor;\n"
+                        + "uniform mat4 uProjMatrix;\n"
+                        + "uniform mat4 uViewMatrix;\n"
+                        + "out vec4 fColor;\n"
+                        + "void main() {\n"
+                        + "    fColor = aColor;\n"
+                        + "    gl_Position = uProjMatrix * "
+                        + "uViewMatrix * vec4(aPos, 1.0);\n"
+                        + "}";
+
+        glShaderSource(vertexShader, vertexShaderSource);
+        glCompileShader(vertexShader);
+        glAttachShader(shaderProgram, vertexShader);
+
+        final int fragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
+
+        final String fragmentShaderSource =
+                "#version 410 core\n"
+                        + "in vec4 fColor;\n"
+                        + "out vec4 outColor;\n"
+                        + "void main() {\n"
+                        + "    outColor = fColor;\n"
+                        + "}";
+
+        glShaderSource(fragmentShader, fragmentShaderSource);
+        glCompileShader(fragmentShader);
+        glAttachShader(shaderProgram, fragmentShader);
+
+        glLinkProgram(shaderProgram);
+        glUseProgram(shaderProgram);
+
+        projMatLocation =
+                glGetUniformLocation(shaderProgram, "uProjMatrix");
+
+        viewMatLocation =
+                glGetUniformLocation(shaderProgram, "uViewMatrix");
     }
 
     protected abstract void renderScene();
